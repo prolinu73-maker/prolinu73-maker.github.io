@@ -75,7 +75,9 @@
             { file: "labor.html", label: "노무 정보마당",
               icon: '<path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0z"/><path d="M8 21h8"/>' },
             { file: "yeoncha.html", label: "교육공무직 연차 계산",
-              icon: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="M8 14h3"/><path d="M8 17h6"/>' }
+              icon: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="M8 14h3"/><path d="M8 17h6"/>' },
+            { file: "toejik.html", label: "교육공무직 퇴직금 계산",
+              icon: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8.5 11.5h.01"/><path d="M12 11.5h.01"/><path d="M15.5 11.5h.01"/><path d="M8.5 15h.01"/><path d="M12 15h.01"/><path d="M15.5 15h.01"/><path d="M8.5 18h7"/>' }
           ] },
         { label: "재무ㆍ계약",
           icon: '<rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M2.5 10h19"/><path d="M16 15h2"/>',
@@ -119,6 +121,7 @@
         "apps.html": "스마트 업무도구",
         "labor.html": "노무관리",
         "yeoncha.html": "교육공무직 연차 계산",
+        "toejik.html": "교육공무직 퇴직금 계산",
         "budget.html": "예산관리(교특회계)",
         "Per_diem.html": "여비관리",
         "mulpum_sys.html": "물품관리",

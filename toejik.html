@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>교육공무직원 퇴직금·퇴직적립금 계산기 | 조효식 허브 PRO</title>
+<meta name="description" content="전라남도교육청 교육공무직원 퇴직금(DB·퇴직금제도), 퇴직적립금(DC·IRP) 계산과 중간정산·제도이동 체크리스트">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="common.css">
+<script src="common.js"></script>
+<style>
+:root{--navy:#123D30;--navy2:#1B5442;--blue:#1B5442;--bg:#F2F5F3;--line:#D5DFD9;--txt:#17231D;--sub:#5B6B63;--ok:#147a4b;--okbg:#e5f6ee;--warn:#b42318;--warnbg:#fdecea;--amber:#8a5a00;--amberbg:#fff4d6}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Pretendard',-apple-system,'Malgun Gothic','맑은 고딕',sans-serif;background:var(--bg);color:var(--txt);font-size:15px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px 60px}
+.top{background:var(--navy);color:#EAF1EC;padding:16px 0;margin-bottom:16px;border-bottom:6px solid #8A5A36;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.top .in{max-width:1080px;margin:0 auto;padding:0 14px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.top h1{font-size:21px;margin:0;color:#fff}
+.top h1 em{font-style:normal;color:#F4C430}
+.top p{margin:3px 0 0;font-size:13px;color:#A9C2B6}
+.top-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto}
+.top a.lab{color:#EAF1EC;text-decoration:none;border:1.5px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;white-space:nowrap}
+.top a.lab:hover{background:rgba(255,255,255,.12)}
+.visit{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 14px;font-size:13px;color:#A9C2B6;white-space:nowrap}
+.visit b{color:#F4C430;font-weight:800;margin-left:2px}
+.visit i{font-style:normal;opacity:.5;margin:0 7px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.card h2{font-size:17px;margin:0 0 4px;color:var(--navy);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.card h2 .sp{flex:1}
+.card h3{font-size:15px;margin:14px 0 6px;color:var(--navy2)}
+.desc{font-size:13px;color:var(--sub);margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 14px}
+label.f{display:block;font-size:13px;font-weight:700;color:#2A3A32}
+label.f>span.l{display:flex;align-items:center;gap:4px;margin-bottom:3px}
+input,select{width:100%;padding:8px 9px;border:1px solid #BCCBC3;border-radius:6px;font:inherit;background:#fff;color:var(--txt)}
+input:focus,select:focus{outline:2px solid #F4C430;border-color:var(--blue)}
+input.m,input.n,input.md{text-align:right}input[readonly]{background:#eef1f5;color:#556}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:6px;padding:8px 14px;font-weight:700}
+.btn:hover{background:#123D30}
+.btn.g{background:#fff;color:var(--navy2);border:1px solid #A9C2B6}
+.btn.g:hover{background:#E3EEE8}
+.btn.s{padding:4px 10px;font-size:13px;font-weight:400}
+.btn.del{background:#fff;color:var(--warn);border:1px solid #e3b1ab;padding:6px 10px}
+.tip{width:20px;height:20px;border-radius:50%;border:1px solid var(--blue);background:#fff;color:var(--blue);font-size:12px;font-weight:700;padding:0;line-height:18px;flex:none}
+.tip:hover{background:var(--blue);color:#fff}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{flex:1;min-width:210px;background:#fff;border:1px solid var(--line);border-bottom:3px solid var(--line);border-radius:8px 8px 0 0;padding:11px 8px;font-weight:700;color:var(--sub)}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy);border-bottom-color:#F4C430}
+.exbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.exbar b{font-size:13px;color:var(--sub)}
+.hide{display:none!important}
+.ev{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px;padding:10px 12px;margin:8px 0;background:#FAFCFB}
+.ev .grid{grid-template-columns:2fr 1fr 1fr 1fr auto;align-items:end}
+.ev .rule{font-size:12.5px;color:var(--sub);margin-top:6px}
+.box{border-radius:8px;padding:12px 14px;margin-top:10px;background:#EEF5F1;border:1px solid #CFE0D7}
+.box .big{font-size:19px;font-weight:700;color:var(--navy)}
+.badge{display:inline-block;border-radius:20px;padding:3px 11px;font-size:13px;font-weight:700}
+.badge.ok{background:var(--okbg);color:var(--ok)}
+.badge.warn{background:var(--warnbg);color:var(--warn);border:1px solid #f1b5ae}
+.badge.amber{background:var(--amberbg);color:var(--amber)}
+.note{background:var(--amberbg);border:1px solid #efd58a;color:#5c4300;border-radius:8px;padding:9px 12px;font-size:13px;margin:8px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+table.in th{background:#E3EEE8;font-size:12.5px;padding:6px 4px;border:1px solid var(--line);white-space:nowrap}
+table.in td{padding:3px;border:1px solid var(--line);min-width:96px}table.in td:first-child{min-width:200px}
+table.in td input{border:0;padding:7px 6px;border-radius:0}
+table.in tfoot td{background:#F5F8F6;text-align:right;padding:7px 8px;font-weight:700}
+table.sum th,table.sum td{border:1px solid #9FB3A9;padding:7px 10px;font-size:14px;vertical-align:top}
+table.sum th{background:#E3EEE8;width:27%;text-align:left}
+table.sum td.r{text-align:right;font-weight:700}
+table.sum tr.fin th,table.sum tr.fin td{background:#123D30;color:#fff;font-size:16px}
+table.sum small{color:var(--sub)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.cmp div{border:2px solid var(--line);border-radius:10px;padding:12px;text-align:center;color:var(--sub);background:#fafbfc}
+.cmp div b{display:block;font-size:20px;color:#667}
+.cmp div.win{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.cmp div.win b{color:var(--ok)}
+.cmp div.win:after{content:"✔ 적용";display:inline-block;margin-top:4px;background:var(--ok);color:#fff;border-radius:20px;padding:1px 12px;font-size:13px;font-weight:700}
+.final{background:var(--navy);color:#fff;border-radius:10px;padding:14px 18px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.final b{font-size:26px;color:#F4C430}
+.final small{opacity:.85}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+ul.cl{margin:6px 0;padding-left:20px}
+ul.cl li{margin:3px 0}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-weight:400}
+.chk input{width:auto;margin-top:5px}
+#modal{position:fixed;inset:0;background:rgba(15,25,40,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+#modal .m{background:#fff;border-radius:12px;max-width:520px;width:100%;padding:18px 20px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+#modal h4{margin:0 0 8px;color:var(--navy);font-size:16px}
+#modal p{margin:0 0 12px;font-size:14px;white-space:pre-line}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1f2933;color:#fff;padding:10px 20px;border-radius:24px;font-size:14px;z-index:60}
+.phead{display:none}
+@media(max-width:720px){.top-right{margin-left:0}.ev .grid{grid-template-columns:1fr 1fr}.cmp{grid-template-columns:1fr}.top h1{font-size:18px}}
+@media print{
+ body{background:#fff;font-size:12pt}
+ .no-print,.top,.tabs,#modal,#toast{display:none!important}
+ .card{border:0;padding:0;margin:0}
+ .wrap{max-width:none;padding:0}
+ .phead{display:block;text-align:center;font-size:17pt;font-weight:700;margin:0 0 12pt}
+ .final,table.sum tr.fin th,table.sum tr.fin td,.cmp div.win,table.sum th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ @page{size:A4;margin:18mm 15mm}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="hub-home-wrap">
+    <span data-hub-home></span>
+    <div><h1>🧮 교육공무직원 <em>퇴직금·퇴직적립금</em> 계산기</h1><p>전라남도교육청 교육공무직원 기준 · 퇴직금(DB/퇴직금제도) · 퇴직적립금(DC/IRP) · 중간정산 체크리스트</p></div>
+  </div>
+  <div class="top-right">
+    <a class="lab" href="labor.html">⚖️ 노무관리 정보마당</a>
+    <div class="visit" title="사이트 전체 접속자 수">오늘 접속자 <b id="vToday">…</b><i>|</i>누적 접속자 <b id="vTotal">…</b></div>
+  </div>
+</div></header>
+<script>
+/* 허브 공통: '홈으로' 버튼 · 접속자 수 (common.js가 없어도 계산기는 그대로 작동) */
+(function(){
+  var spot=document.querySelector('[data-hub-home]');
+  if(window.HUB&&HUB.mountHomeButton){HUB.mountHomeButton();}
+  else if(spot){var a=document.createElement('a');a.href='index.html';a.className='lab';a.textContent='🏠 홈으로';spot.replaceWith(a);}
+  function show(t,n){document.getElementById('vToday').textContent=t;document.getElementById('vTotal').textContent=n;}
+  if(window.HUB&&HUB.visitors){
+    HUB.visitors.ready.then(function(){return HUB.visitors.read();})
+      .then(function(v){show(Number(v.todayCount||0).toLocaleString('ko-KR'),Number(v.total||0).toLocaleString('ko-KR'));})
+      .catch(function(){show('-','-');});
+  }else show('-','-');
+})();
+</script>
+
+<div class="wrap">
+
+<div class="card no-print">
+  <div class="exbar">
+    <b>예시 데이터 불러오기(가상 수치)</b>
+    <button class="btn g s" data-ex="1">① 상시근무 조리사 DB 퇴직</button>
+    <button class="btn g s" data-ex="2">② 방학 중 비근무자 DC 적립</button>
+    <button class="btn g s" data-ex="3">③ 육아휴직 1년 6개월 포함 복합 사례</button>
+  </div>
+</div>
+
+<div class="tabs no-print">
+  <button data-tab="1" class="on">① 퇴직 시 퇴직금 계산<br><small>(DB형 / 퇴직금제도)</small></button>
+  <button data-tab="2">② 연간/중도 퇴직적립금 계산<br><small>(DC형 / IRP)</small></button>
+  <button data-tab="3">③ 중간정산·전보·제도이동<br><small>체크리스트</small></button>
+</div>
+
+<!-- ===== 공통: 대상자 ===== -->
+<div class="card no-print" id="cardWho">
+  <h2>대상자 정보 <span class="sp"></span><button class="btn g s" data-reset="cardWho">초기화</button></h2>
+  <p class="desc">산출 내역서와 기안문 텍스트에 들어갑니다. 비워 두어도 계산은 됩니다.</p>
+  <div class="grid">
+    <label class="f"><span class="l">소속(기관명)</span><input id="whoOrg" placeholder="예) ○○초등학교"></label>
+    <label class="f"><span class="l">직종</span><input id="whoJob" placeholder="예) 조리사"></label>
+    <label class="f"><span class="l">성명</span><input id="whoName" placeholder="예) 홍길동"></label>
+  </div>
+</div>
+
+<!-- ===== 공통: 계속근로기간 엔진 (탭1·2) ===== -->
+<div class="card no-print" id="cardSvc">
+  <h2>계속근로기간 산정 <button class="tip" data-tip="svc">?</button><span class="sp"></span><button class="btn g s" data-reset="cardSvc">초기화</button></h2>
+  <p class="desc">입사일과 퇴직일을 넣고, 휴직·중간정산 같은 변동이 있으면 아래 버튼으로 추가하세요. 포함/제외 일수는 자동으로 계산됩니다.</p>
+  <div class="grid">
+    <label class="f"><span class="l">입사일(최초임용일)</span><input type="date" id="svcStart"></label>
+    <label class="f"><span class="l">퇴직일(또는 산정기준일)</span><input type="date" id="svcEnd"></label>
+    <label class="f"><span class="l">위 날짜의 의미 <button class="tip" data-tip="endmode">?</button></span>
+      <select id="svcEndMode">
+        <option value="incl">이 날까지 재직(당일 포함)</option>
+        <option value="next">마지막 근무 다음 날(당일 미포함)</option>
+      </select></label>
+  </div>
+  <h3>복무/인사 변동 내역 <button class="tip" data-tip="leave">?</button></h3>
+  <div id="evList"></div>
+  <button class="btn" id="evAdd">+ 복무/인사 변동 추가</button>
+  <div class="box" id="svcOut">입사일과 퇴직일(산정기준일)을 입력하세요.</div>
+</div>
+
+<!-- ===== 탭 1 ===== -->
+<section id="tab1">
+  <div class="card no-print" id="cardWage">
+    <h2>퇴직 직전 3개월 임금 <button class="tip" data-tip="avg">?</button><span class="sp"></span><button class="btn g s" data-reset="cardWage">초기화</button></h2>
+    <div class="grid">
+      <label class="f"><span class="l">근무유형</span>
+        <select id="dbType"><option value="regular">상시근무자</option><option value="vac">방학 중 비근무자</option></select></label>
+      <label class="f"><span class="l">&nbsp;</span><button class="btn g" id="fillMonths" style="width:100%">퇴직일 기준 3개월 기간·일수 자동 채우기</button></label>
+    </div>
+    <div class="note">⚠ <b>소급분 주의</b> <button class="tip" data-tip="retro">?</button> — 처우개선 소급분·착오 미지급분을 한꺼번에 받았더라도, <b>이 3개월에 해당하는 달의 몫만</b> '소급분' 칸에 넣으세요. 3개월 이전 달의 소급분은 넣지 않습니다.</div>
+    <label class="chk f"><input type="checkbox" id="useEx"><span>직전 3개월 안에 육아휴직·산재요양 등 <b>평균임금 산정 제외기간</b>이 있음 (해당 일수와 임금을 빼고 계산) <button class="tip" data-tip="excl">?</button></span></label>
+    <div class="scroll">
+      <table class="in" id="mTable">
+        <thead><tr><th>기간</th><th>급여지급일수</th><th>기본급</th><th>각종 수당</th><th>연장근로수당 등</th><th>소급분<br>(해당 월 귀속분만)</th><th class="exc">제외일수</th><th class="exc">제외기간 임금</th></tr></thead>
+        <tbody id="mBody"></tbody>
+        <tfoot><tr><td colspan="8" id="mFoot">합계: -</td></tr></tfoot>
+      </table>
+    </div>
+
+    <h3>비월정금액(연간 지급액) <button class="tip" data-tip="bonus">?</button></h3>
+    <p class="desc">퇴직 전 1년(12개월) 동안 받은 금액을 넣으면, 근무유형에 맞게 자동으로 나누어 3개월 임금에 더합니다.</p>
+    <div class="grid">
+      <label class="f"><span class="l">연간 상여금(정기상여금)</span><input class="m" id="bnBonus" inputmode="numeric"></label>
+      <label class="f"><span class="l">연간 명절휴가비</span><input class="m" id="bnHoliday" inputmode="numeric"></label>
+      <label class="f"><span class="l">연차미사용수당 <button class="tip" data-tip="annual">?</button></span><input class="m" id="bnAnnual" inputmode="numeric"></label>
+    </div>
+
+    <h3>통상임금 비교 <button class="tip" data-tip="ord">?</button></h3>
+    <div class="note">※ 방학 중 비근무자도 일할계산액이 아닌 <b>퇴직 전 1개월 만근 단가</b>를 입력하세요.</div>
+    <div class="grid">
+      <label class="f"><span class="l">1일 통상임금(원, 소수 둘째 자리까지)</span><input class="md" id="ordDaily" inputmode="decimal" placeholder="예) 119,752.80"></label>
+    </div>
+    <h3 style="font-size:14px">1일 통상임금 계산 도우미</h3>
+    <p class="desc">산식: (월정 통상임금 + (연간 명절휴가비 + 정기상여금) ÷ 12) ÷ 월 소정근로시간 × 1일 시간 → 소수 둘째 자리까지(셋째 자리 반올림)</p>
+    <div class="grid">
+      <label class="f"><span class="l">월정 통상임금(1개월 만근 단가)</span><input class="m" id="ordMonth" inputmode="numeric" placeholder="기본급+통상수당(만근 기준)"></label>
+      <label class="f"><span class="l">연간 명절휴가비 + 정기상여금</span><input class="m" id="ordYear" inputmode="numeric"></label>
+      <label class="f"><span class="l">월 소정근로시간 / 1일 시간</span>
+        <span style="display:flex;gap:6px"><input class="n" id="ordHours" value="209"><input class="n" id="ordDay" value="8"></span></label>
+      <label class="f"><span class="l">&nbsp;</span><button class="btn g" id="ordCalc" style="width:100%">↑ 1일 통상임금 계산해 넣기</button></label>
+    </div>
+    <label class="chk f"><input type="checkbox" id="ordLink"><span>위 비월정금액에 입력한 <b>명절휴가비·정기상여금</b>을 '연간 명절휴가비 + 정기상여금' 칸에 자동으로 가져오기</span></label>
+
+    <h3>단수(끝자리) 처리</h3>
+    <div class="grid">
+      <label class="f"><span class="l">1일 평균임금</span>
+        <select id="rdDaily"><option value="r2">소수 둘째 자리까지(셋째 자리 반올림)</option><option value="none">처리 안 함(소수 그대로)</option><option value="floor">원 미만 절사</option><option value="ceil">원 미만 올림</option></select></label>
+      <label class="f"><span class="l">최종 퇴직금</span>
+        <select id="rdFinal"><option value="floor">원 미만 절사</option><option value="round">원 미만 반올림</option><option value="ceil">원 미만 올림</option><option value="floor10">10원 미만 절사</option></select></label>
+    </div>
+
+    <h3>DB형 연간 퇴직적립금 산정(선택) <button class="tip" data-tip="dbpaid">?</button></h3>
+    <p class="desc">DB형의 그해 적립할 금액을 구할 때만 입력하세요. 산정기준일 현재 퇴직금 추계액(A)에서 이미 적립한 금액(B)을 뺍니다. 퇴직금만 계산할 때는 비워 두세요.</p>
+    <div class="grid">
+      <label class="f"><span class="l">기 퇴직적립액(DB 연간 적립금 산정 시 입력, 선택)</span><input class="m" id="dbPaid" inputmode="numeric"></label>
+    </div>
+  </div>
+
+  <div class="card" id="dbResult">
+    <div class="phead">교육공무직원 퇴직금 산출 내역서</div>
+    <h2 class="no-print">계산 결과 · 산출 근거 요약표 <button class="tip" data-tip="final">?</button></h2>
+    <div id="dbOut"><p class="desc">위 항목을 입력하면 결과가 여기에 나타납니다.</p></div>
+    <div class="acts no-print">
+      <button class="btn" data-copy="db">기안문용 텍스트 복사</button>
+      <button class="btn g" data-print>인쇄 / PDF 저장</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 탭 2 ===== -->
+<section id="tab2" class="hide">
+  <div class="card no-print" id="cardDC">
+    <h2>DC형 퇴직적립금(부담금) 산정 <button class="tip" data-tip="dc">?</button><span class="sp"></span><button class="btn g s" data-reset="cardDC">초기화</button></h2>
+    <div class="grid">
+      <label class="f" style="grid-column:span 2"><span class="l">산정 유형</span>
+        <select id="dcType">
+          <option value="1">상시근무자 (연간 정상 근무)</option>
+          <option value="2">방학 중 비근무자 (연간 근무)</option>
+          <option value="3">중도 퇴사자 (1년 이상 근속 후 당해연도 중도퇴사)</option>
+          <option value="4">개인사유 휴직자 (계속근로 제외기간 발생)</option>
+        </select></label>
+      <label class="f"><span class="l">산정 연도(표시용)</span><input id="dcYear" placeholder="예) 2026년"></label>
+    </div>
+    <div class="box" id="dcFormula"></div>
+
+    <h3>임금총액 입력 보조기 <button class="tip" data-tip="dcwage">?</button></h3>
+    <p class="desc" id="dcWageDesc">해당 연도에 지급한 금액의 <b>연간 합계</b>를 넣으세요.</p>
+    <div class="grid">
+      <label class="f"><span class="l">기본급 합계</span><input class="m" id="dcBase" inputmode="numeric"></label>
+      <label class="f"><span class="l">평균임금 간주 수당 합계</span><input class="m" id="dcAllow" inputmode="numeric" placeholder="근속수당·급식비 등"></label>
+      <label class="f"><span class="l">명절휴가비·정기상여금</span><input class="m" id="dcBonus" inputmode="numeric"></label>
+      <label class="f"><span class="l">연장·야간·휴일근로수당</span><input class="m" id="dcOt" inputmode="numeric"></label>
+      <label class="f"><span class="l">연차미사용수당</span><input class="m" id="dcAnnual" inputmode="numeric"></label>
+      <label class="f"><span class="l">기타 임금성 금액</span><input class="m" id="dcEtc" inputmode="numeric"></label>
+    </div>
+    <div class="note">⚠ <b>제외 수당 확인</b> <button class="tip" data-tip="dcex">?</button> — <b>맞춤형복지비, 가족수당, 자녀학비보조수당</b>은 연간 임금총액에 넣지 않습니다. 위 금액에 실수로 포함했다면 아래 칸에 그 금액을 적어 주세요. 자동으로 빼 드립니다.</div>
+    <div class="grid">
+      <label class="f"><span class="l">(차감) 맞춤형복지비</span><input class="m" id="dcExWelfare" inputmode="numeric"></label>
+      <label class="f"><span class="l">(차감) 가족수당</span><input class="m" id="dcExFamily" inputmode="numeric"></label>
+      <label class="f"><span class="l">(차감) 자녀학비보조수당</span><input class="m" id="dcExTuition" inputmode="numeric"></label>
+    </div>
+
+    <div id="dcDaysWrap">
+      <h3>일수 입력 <button class="tip" data-tip="dcvac">?</button></h3>
+      <div class="grid">
+        <label class="f" id="dcPayWrap"><span class="l">급여지급일수(일)</span><input class="n" id="dcPayDays" inputmode="numeric" placeholder="예) 295"></label>
+        <label class="f dc3"><span class="l">해당연도 산정기간 시작</span><input type="date" id="dcFrom"></label>
+        <label class="f dc3"><span class="l">해당연도 산정기간 종료(퇴직일)</span><input type="date" id="dcTo"></label>
+        <label class="f dc3"><span class="l">해당연도 계속근로일수(일)</span><input class="n" id="dcSvcDays" inputmode="numeric"></label>
+        <label class="f dc3"><span class="l">&nbsp;</span><button class="btn g" id="dcAuto" style="width:100%">위 기간으로 일수 자동 계산</button></label>
+        <label class="f dc4"><span class="l">계속근로 제외기간 일수(표시용)</span><input class="n" id="dcExDays" inputmode="numeric"></label>
+      </div>
+      <p class="desc dc3">'자동 계산'은 위쪽 <b>계속근로기간 산정</b>에 입력한 휴직 제외일수까지 반영합니다(입사일·퇴직일을 입력한 경우).</p>
+    </div>
+    <h3>단수(끝자리) 처리</h3>
+    <div class="grid"><label class="f"><span class="l">최종 부담금</span>
+      <select id="dcRound"><option value="floor">원 미만 절사</option><option value="round">원 미만 반올림</option><option value="ceil">원 미만 올림</option><option value="floor10">10원 미만 절사</option></select></label></div>
+  </div>
+
+  <div class="card" id="dcResult">
+    <div class="phead">교육공무직원 퇴직적립금(DC) 산출 내역서</div>
+    <h2 class="no-print">계산 결과 · 산출 근거 요약표</h2>
+    <div id="dcOut"><p class="desc">위 항목을 입력하면 결과가 여기에 나타납니다.</p></div>
+    <div class="acts no-print">
+      <button class="btn" data-copy="dc">기안문용 텍스트 복사</button>
+      <button class="btn g" data-print>인쇄 / PDF 저장</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 탭 3 ===== -->
+<section id="tab3" class="hide">
+  <div class="card" id="cardMid">
+    <h2>중간정산 / 중도인출 법정 사유 진단 <button class="tip" data-tip="mid">?</button><span class="sp"></span><button class="btn g s no-print" data-reset="cardMid">초기화</button></h2>
+    <p class="desc">가입한 제도와 신청 사유를 고르고, 아래 확인 항목에 체크하면 가능 여부를 알려 드립니다.</p>
+    <div class="grid">
+      <label class="f"><span class="l">현재 가입 제도</span>
+        <select id="midSys"><option value="sev">퇴직금제도</option><option value="db">확정급여형(DB)</option><option value="dc">확정기여형(DC)</option></select></label>
+      <label class="f" style="grid-column:span 2"><span class="l">신청 사유</span><select id="midReason"></select></label>
+    </div>
+    <div id="midChecks"></div>
+    <div id="midMed" class="grid hide" style="margin-top:8px">
+      <label class="f"><span class="l">본인 연간 임금총액</span><input class="m" id="medWage" inputmode="numeric"></label>
+      <label class="f"><span class="l">본인 부담 의료비</span><input class="m" id="medCost" inputmode="numeric"></label>
+    </div>
+    <div class="box" id="midOut"></div>
+  </div>
+
+  <div class="card" id="cardMove">
+    <h2>전보 · 제도이동(DB↔DC) 안내 <button class="tip" data-tip="move">?</button><span class="sp"></span><button class="btn g s no-print" data-reset="cardMove">초기화</button></h2>
+    <div class="grid">
+      <label class="f" style="grid-column:span 2"><span class="l">어떤 변동인가요?</span>
+        <select id="moveType">
+          <option value="transfer">도교육감 소속 기관 간 전보(학교↔학교, 학교↔직속기관 등)</option>
+          <option value="db2dc">DB형 → DC형 전환</option>
+          <option value="dc2db">DC형 → DB형 전환</option>
+          <option value="sev2p">퇴직금제도 → 퇴직연금(DB/DC) 가입</option>
+          <option value="other">다른 시도교육청·다른 사용자 기관으로 이동</option>
+        </select></label>
+    </div>
+    <div class="box" id="moveOut"></div>
+  </div>
+</section>
+
+<p class="desc no-print" style="text-align:center">※ 이 계산기는 실무 검산용 보조 도구입니다. 최종 지급 전에는 해당 연도 도교육청 지침·단체협약·퇴직연금규약을 꼭 확인하세요. 입력한 내용은 어디에도 전송·저장되지 않습니다.</p>
+</div>
+
+<div id="modal" class="hide"><div class="m"><h4 id="modalT"></h4><p id="modalB"></p><button class="btn" id="modalX">닫기</button></div></div>
+<div id="toast" class="hide"></div>
+
+<script>
+//<core>
+var DAY=864e5;
+function num(v){var n=parseFloat(String(v==null?'':v).replace(/,/g,''));return isNaN(n)?0:n;}
+function D(s){if(!s)return null;var a=String(s).split('-').map(Number);if(a.length<3||!a[0])return null;return Math.round(Date.UTC(a[0],a[1]-1,a[2])/DAY);}
+function S(n){return new Date(n*DAY).toISOString().slice(0,10);}
+function K(n){var a=S(n).split('-');return a[0]+'. '+(+a[1])+'. '+(+a[2])+'.';}
+function addMonths(n,k){var d=new Date(n*DAY),y=d.getUTCFullYear(),m=d.getUTCMonth()+k,dd=d.getUTCDate();var last=new Date(Date.UTC(y,m+1,0)).getUTCDate();return Math.round(Date.UTC(y,m,Math.min(dd,last))/DAY);}
+function won(n){return Math.round(n).toLocaleString('ko-KR');}
+function f2(n){n=Math.round(n*100)/100;var d=(n%1===0)?0:2;return n.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:2});}
+function roundBy(x,mode){var e=1e-7;
+  if(mode==='floor')return Math.floor(x+e);
+  if(mode==='round')return Math.round(x);
+  if(mode==='ceil')return Math.ceil(x-e);
+  if(mode==='floor10')return Math.floor((x+e)/10)*10;
+  if(mode==='r2')return Math.round(x*100)/100;
+  return x;}
+var TYPES={
+  mid:{label:'중간정산 실시',kind:'point',rule:'정산일까지의 기간은 제외하고, 정산일 다음 날부터 계속근로기간을 새로 셉니다.'},
+  child:{label:'육아휴직',kind:'cap',cap:365,rule:'최대 365일(1년)까지만 포함하고, 넘는 일수는 자동 제외합니다.'},
+  sick:{label:'질병(병)휴직',kind:'cap',cap:365,rule:'최대 365일(1년)까지만 포함하고, 넘는 일수는 자동 제외합니다.'},
+  family:{label:'가족돌봄휴직',kind:'cap',cap:90,rule:'최대 90일까지만 포함하고, 넘는 일수는 자동 제외합니다.'},
+  incl:{label:'산재휴직 / 노조전임휴직',kind:'incl',rule:'전 기간을 계속근로기간에 포함합니다.'},
+  excl:{label:'개인사유 휴직(단협 제외) / 군 복무 / 주 15시간 미만 기간',kind:'excl',rule:'전 기간을 계속근로기간에서 자동 제외합니다.'},
+  rehire:{label:'직종전환 / 재입사',kind:'rehire',rule:'단절(자의적 퇴사 후 실질적 공개채용, 전적(사립→공립 등))이면 이전 경력 제외, 연속(형식적 채용·공백 없는 전환)이면 포함합니다.'}
+};
+function mergeIv(list){list=list.slice().sort(function(a,b){return a[0]-b[0];});var out=[];list.forEach(function(v){var l=out[out.length-1];if(l&&v[0]<=l[1]+1){if(v[1]>l[1])l[1]=v[1];}else out.push([v[0],v[1]]);});return out;}
+function ovl(a,b,c,d){var s=Math.max(a,c),e=Math.min(b,d);return e>=s?e-s+1:0;}
+function calcService(startS,endS,endMode,events){
+  var s=D(startS),e=D(endS);
+  if(s==null||e==null)return{ok:false,msg:'입사일과 퇴직일(산정기준일)을 입력하세요.'};
+  if(endMode==='next')e-=1;
+  if(e<s)return{ok:false,msg:'퇴직일(산정기준일)이 입사일보다 빠릅니다. 날짜를 확인하세요.'};
+  var eff=s,notes=[],why='입사일';
+  events.forEach(function(ev){
+    var t=TYPES[ev.type],d=D(ev.from);if(!t||d==null)return;
+    if(t.kind==='point'){
+      if(d<s||d>e){notes.push('중간정산일 '+K(d)+': 재직기간 밖의 날짜라 반영하지 않음');return;}
+      notes.push('중간정산 실시('+K(d)+'): 정산일까지 제외, '+K(d+1)+'부터 새로 기산');
+      if(d+1>eff){eff=d+1;why='중간정산일 다음 날';}
+    }else if(t.kind==='rehire'){
+      if(ev.mode==='break'){notes.push('직종전환/재입사('+K(d)+', 단절): 이전 경력 제외, '+K(d)+'부터 기산');if(d>eff){eff=d;why='재입사(단절)일';}}
+      else notes.push('직종전환/재입사('+K(d)+', 연속): 이전 경력 포함(변동 없음)');
+    }
+  });
+  var iv=[];
+  events.forEach(function(ev){
+    var t=TYPES[ev.type];if(!t||t.kind==='point'||t.kind==='rehire')return;
+    var a=D(ev.from),b=D(ev.to);if(a==null||b==null)return;
+    if(b<a){notes.push(t.label+': 종료일이 시작일보다 빨라 반영하지 않음');return;}
+    var n=b-a+1,x=null,capTxt='';
+    if(t.kind==='cap'){var cap=(ev.cap===''||ev.cap==null)?t.cap:Math.max(0,Math.floor(num(ev.cap)));capTxt=' [포함 한도 '+cap+'일]';if(n>cap)x=[a+cap,b];}
+    else if(t.kind==='excl')x=[a,b];
+    var inPeriod=ovl(a,b,eff,e),exDays=x?ovl(x[0],x[1],eff,e):0;
+    if(inPeriod===0){notes.push(t.label+' '+K(a)+'~'+K(b)+' ('+n+'일): 산정 대상 기간 밖이라 영향 없음');return;}
+    notes.push(t.label+' '+K(a)+'~'+K(b)+' ('+n+'일)'+capTxt+': '+(inPeriod-exDays)+'일 포함, '+exDays+'일 제외');
+    if(x&&exDays>0)iv.push([Math.max(x[0],eff),Math.min(x[1],e)]);
+  });
+  iv=mergeIv(iv);
+  var excluded=iv.reduce(function(t,v){return t+v[1]-v[0]+1;},0);
+  var total=e-eff+1;
+  return{ok:true,start:s,effStart:eff,effEnd:e,why:why,total:total,excluded:excluded,days:total-excluded,notes:notes,iv:iv};
+}
+function daysWithin(r,a,b){var t=ovl(r.effStart,r.effEnd,a,b);r.iv.forEach(function(v){t-=ovl(v[0],v[1],a,b);});return Math.max(0,t);}
+function calcDB(p){
+  var payDays=0,monthly=0,retro=0,exW=0,exD=0,rawDays=0;
+  p.rows.forEach(function(r){rawDays+=r.days;monthly+=r.base+r.allow+r.ot;retro+=r.retro;if(p.useEx){exD+=r.exD;exW+=r.exW;}});
+  payDays=rawDays-exD;
+  var wage3=monthly+retro-exW;
+  var ratio=p.type==='regular'?3/12:(payDays/365);
+  var bonusAdd=p.annual*ratio,total=wage3+bonusAdd;
+  var avgRaw=payDays>0?total/payDays:0,avg=roundBy(avgRaw,p.rdDaily);
+  var basis=(p.ord>avg)?'ord':'avg',applied=Math.max(avg,p.ord);
+  var raw=applied*30*p.svcDays/365;
+  return{rawDays:rawDays,exD:exD,payDays:payDays,monthly:monthly,retro:retro,exW:exW,wage3:wage3,ratio:ratio,bonusAdd:bonusAdd,total:total,avgRaw:avgRaw,avg:avg,ord:p.ord,basis:basis,applied:applied,raw:raw,amount:roundBy(raw,p.rdFinal)};
+}
+function calcDC(p){
+  var wage=Math.max(0,p.gross-p.deduct),over=p.deduct>p.gross,base=wage/12,raw=base,ok=true,msg='';
+  if(p.type==='2'){if(p.payDays>0)raw=base*(365/p.payDays)*(365/365);else{ok=false;msg='급여지급일수를 입력하세요.';}}
+  if(p.type==='3'){if(p.payDays>0&&p.svcDays>0)raw=base*(365/p.payDays)*(p.svcDays/365);else{ok=false;msg='급여지급일수와 해당연도 계속근로일수를 입력하세요.';}}
+  return{wage:wage,over:over,base:base,raw:raw,ok:ok,msg:msg,amount:roundBy(raw,p.round)};
+}
+//</core>
+
+/* ===== 화면 ===== */
+function $(s){return document.querySelector(s);}
+function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s));}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function v(id){return $('#'+id).value;}
+function setv(id,val){var el=$('#'+id);if(!el)return;el.value=val===''?'':el.classList.contains('m')?fmtMoney(val):el.classList.contains('md')?fmtDec(val):val;}
+function fmtMoney(x){var s=String(x).replace(/[^\d]/g,'');return s?Number(s).toLocaleString('ko-KR'):'';}
+function fmtDec(x){var s=String(x).replace(/[^\d.]/g,'');if(!s)return'';var k=s.indexOf('.'),ip=k<0?s:s.slice(0,k),dp=k<0?'':s.slice(k+1).replace(/\./g,'').slice(0,2);ip=ip?Number(ip).toLocaleString('ko-KR'):'0';return k<0?ip:ip+'.'+dp;}
+function toast(t){var el=$('#toast');el.textContent=t;el.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.add('hide');},2200);}
+
+var TIPS={
+ svc:['계속근로기간','근로자퇴직급여 보장법 제4조·제8조\n· 계속근로기간 1년에 대하여 30일분 이상의 평균임금을 퇴직금으로 지급합니다.\n· 계속근로기간이 1년 미만이거나, 4주 평균 1주 소정근로시간이 15시간 미만인 기간은 퇴직급여 대상에서 빠집니다(제4조제1항 단서).\n· 중간정산을 한 경우 정산 시점부터 새로 계산합니다(제8조제2항).'],
+ endmode:['퇴직일 날짜의 의미','· "이 날까지 재직": 예) 8. 31.자 퇴직(8. 31.까지 근무) → 8. 31.을 포함해 셉니다.\n· "마지막 근무 다음 날": 예) 8. 31.까지 일하고 퇴직일을 9. 1.로 적는 경우 → 9. 1.은 세지 않습니다.\n\n1년 미만 여부처럼 하루 차이가 중요한 경우 꼭 확인하세요.'],
+ leave:['휴직 기간의 포함·제외 기준','· 육아휴직: 남녀고용평등법 제19조제4항(근속기간 포함). 이 계산기 기본 한도는 365일입니다.\n· 가족돌봄휴직: 같은 법 제22조의2(연 최대 90일, 근속기간 포함).\n· 질병휴직·개인사유 휴직·노조전임 등: 단체협약(제68조 등)·취업규칙·노무관리매뉴얼 기준.\n· 산재(업무상 재해) 요양기간: 계속근로기간에 포함.\n\n※ 포함 한도(일)는 각 줄에서 직접 고칠 수 있습니다. 해당 연도 지침과 다르면 숫자만 바꿔 쓰세요.\n※ 한도는 변동 내역 1건마다 따로 적용됩니다(자녀가 다르면 따로 입력).'],
+ avg:['평균임금','근로기준법 제2조제1항제6호\n평균임금 = 사유 발생일 이전 3개월 동안 지급된 임금 총액 ÷ 그 기간의 총일수\n\n방학 중 비근무자는 급여가 지급된 일수(급여지급일수)를 기준으로 입력합니다.'],
+ retro:['소급분 처리','평균임금은 "그 3개월 동안의 근로에 대한 임금"으로 계산합니다. 처우개선 소급분이나 착오 미지급분을 3개월 안에 한꺼번에 받았더라도, 3개월 이전 달의 몫은 빼고 해당 3개월에 귀속되는 금액만 넣어야 합니다.'],
+ excl:['평균임금 산정 제외기간','근로기준법 시행령 제2조제1항\n아래 기간과 그 기간에 받은 임금은 평균임금 계산에서 뺍니다.\n· 수습 시작 후 3개월 이내 기간\n· 사용자 귀책사유로 휴업한 기간\n· 출산전후휴가·유산사산휴가 기간\n· 업무상 부상·질병 요양(산재) 휴업 기간\n· 육아휴직 기간\n· 쟁의행위 기간\n· 병역·예비군·민방위 의무 이행 기간(임금을 받은 경우 제외)\n· 업무 외 부상·질병 등으로 사용자 승인을 받아 휴업한 기간'],
+ bonus:['비월정금액 가산','상여금·명절휴가비·연차수당처럼 매달 주지 않는 임금은 퇴직 전 12개월 지급액을 기간에 맞게 나누어 넣습니다(고용노동부 「평균임금 산정상의 상여금 취급요령」).\n· 상시근무자: 연간 비월정금액 × 3/12\n· 방학 중 비근무자: 연간 비월정금액 × (평균임금 산정기간 급여지급일수 ÷ 365)'],
+ annual:['연차미사용수당','퇴직 전전년도 근무로 생겨 퇴직 전년도에 쓰지 못해 지급된 연차미사용수당만 넣습니다.\n퇴직으로 인해 비로소 생기는(퇴직 연도분) 연차미사용수당은 평균임금에 넣지 않습니다(고용노동부 행정해석).'],
+ ord:['통상임금과 비교','근로기준법 제2조제2항\n계산한 평균임금이 그 근로자의 통상임금보다 적으면, 통상임금액을 평균임금으로 합니다.\n\n1일 통상임금 = (월정 통상임금 + (연간 명절휴가비 + 정기상여금) ÷ 12) ÷ 월 소정근로시간(보통 209시간) × 1일 소정근로시간\n→ 소수 둘째 자리까지(셋째 자리 반올림)\n\n※ 방학 중 비근무자도 일할계산액이 아닌 퇴직 전 1개월 만근 단가를 입력합니다.'],
+ final:['퇴직금 산식','근로자퇴직급여 보장법 제8조제1항\n퇴직금 = 적용 1일 임금 × 30일 × (계속근로일수 ÷ 365)\n\n적용 1일 임금은 1일 평균임금과 1일 통상임금 중 큰 금액입니다.'],
+ dc:['DC형 부담금','근로자퇴직급여 보장법 제20조제1항\n사용자는 가입자의 연간 임금총액의 12분의 1 이상에 해당하는 부담금을 가입자의 DC 계정에 납입해야 합니다.\n\n계속근로기간 1년 미만으로 퇴직하면 적립금은 사용자에게 귀속됩니다(퇴직연금규약).'],
+ dcwage:['임금총액','해당 연도에 근로의 대가로 지급한 임금의 합계입니다. 기본급과 평균임금으로 보는 수당을 합산합니다.\n개인사유 휴직자는 제외기간을 뺀 실제 근무기간에 발생한 임금만 넣습니다.'],
+ dcex:['임금총액 제외 수당','맞춤형복지비, 가족수당, 자녀학비보조수당은 연간 임금총액에서 제외합니다(도교육청 퇴직적립금 처리기준·고용노동부 퇴직연금복지과 질의회시).\n해당 연도 지침에서 범위가 바뀌었는지 확인하세요.'],
+ dcvac:['방학 중 비근무자·중도퇴사자 환산','단체협약(제68조 등) 및 고용노동부 퇴직연금복지과 질의회시에 따른 처리기준입니다.\n· 방학 중 비근무자: (연간임금총액 ÷ 12) × (365 ÷ 급여지급일수) × (365 ÷ 365)\n· 중도 퇴사자: (해당연도 임금총액 ÷ 12) × (365 ÷ 급여지급일수) × (해당연도 계속근로일수 ÷ 365)\n\n방학처럼 급여가 없는 기간 때문에 적립금이 줄지 않도록 1년치로 환산하는 방식입니다.'],
+ dbpaid:['DB형 연간 퇴직적립금','DB형은 매년 산정기준일 현재의 퇴직금 추계액을 기준으로 적립합니다.\n· 퇴직금 추계액(A): 산정기준일에 퇴직한다고 가정하고 계산한 퇴직금\n· 기 퇴직적립액(B): 그때까지 이미 적립한 금액\n· 당해연도 퇴직적립금액(C) = A − B\n\nC가 음수이면 이미 추계액보다 많이 적립된 상태이므로 추가 적립이 필요 없습니다.'],
+ mid:['중간정산·중도인출 사유','· 퇴직금 중간정산: 근로자퇴직급여 보장법 제8조제2항, 시행령 제3조\n· DC형 중도인출: 법 제22조, 시행령 제14조\n· DB형: 중도인출 제도가 없고, 법정 사유가 있으면 담보제공(대출)만 가능합니다(법 제7조, 시행령 제2조).\n\n중간정산은 근로자가 요구하고 사용자가 승낙해야 하며, 사용자는 증빙서류를 퇴직 후 5년까지 보관해야 합니다.'],
+ move:['전보·제도이동','교육공무직원의 사용자는 교육감이므로 도내 기관 간 이동은 사용자가 바뀌지 않습니다.\n제도 전환 가능 여부와 과거 근무기간 소급 방법은 퇴직연금규약에 따릅니다. 아래 안내는 일반 원칙이므로 규약과 도교육청 지침을 함께 확인하세요.']
+};
+
+/* ---- 변동 내역 ---- */
+var events=[];
+function renderEvents(){
+  var h='';
+  events.forEach(function(ev,i){
+    var t=TYPES[ev.type],opts='';
+    Object.keys(TYPES).forEach(function(k){opts+='<option value="'+k+'"'+(k===ev.type?' selected':'')+'>'+TYPES[k].label+'</option>';});
+    var f1=t.kind==='point'?'정산일':t.kind==='rehire'?'새 채용(전환)일':'시작일';
+    h+='<div class="ev"><div class="grid">'+
+      '<label class="f"><span class="l">변동 종류</span><select data-i="'+i+'" data-k="type">'+opts+'</select></label>'+
+      '<label class="f"><span class="l">'+f1+'</span><input type="date" data-i="'+i+'" data-k="from" value="'+esc(ev.from||'')+'"></label>';
+    if(t.kind==='cap'||t.kind==='incl'||t.kind==='excl')h+='<label class="f"><span class="l">종료일</span><input type="date" data-i="'+i+'" data-k="to" value="'+esc(ev.to||'')+'"></label>';
+    if(t.kind==='cap')h+='<label class="f"><span class="l">포함 한도(일)</span><input class="n" data-i="'+i+'" data-k="cap" value="'+esc(ev.cap==null?t.cap:ev.cap)+'"></label>';
+    if(t.kind==='rehire')h+='<label class="f" style="grid-column:span 2"><span class="l">구분</span><select data-i="'+i+'" data-k="mode"><option value="break"'+(ev.mode!=='cont'?' selected':'')+'>자의적 퇴사 후 실질적 공개채용 / 전적(사립→공립 등) (단절)</option><option value="cont"'+(ev.mode==='cont'?' selected':'')+'>형식적 채용·공백 없는 전환(연속)</option></select></label>';
+    h+='<button class="btn del" data-del="'+i+'">삭제</button></div><div class="rule">→ '+t.rule+'</div></div>';
+  });
+  $('#evList').innerHTML=h||'<p class="desc">추가된 변동 내역이 없습니다. (휴직·중간정산이 없으면 그대로 두세요.)</p>';
+}
+function newEvent(type){var t=TYPES[type];return{type:type,from:'',to:'',cap:t.kind==='cap'?t.cap:null,mode:'break'};}
+
+/* ---- 3개월 표 ---- */
+function renderMonths(){
+  var h='';
+  for(var i=0;i<3;i++){h+='<tr>'+
+    '<td><input data-m="label" placeholder="예) 6. 1.~6. 30."></td>'+
+    '<td><input class="n" data-m="days" inputmode="numeric"></td>'+
+    '<td><input class="m" data-m="base" inputmode="numeric"></td>'+
+    '<td><input class="m" data-m="allow" inputmode="numeric"></td>'+
+    '<td><input class="m" data-m="ot" inputmode="numeric"></td>'+
+    '<td><input class="m" data-m="retro" inputmode="numeric"></td>'+
+    '<td class="exc"><input class="n" data-m="exD" inputmode="numeric"></td>'+
+    '<td class="exc"><input class="m" data-m="exW" inputmode="numeric"></td></tr>';}
+  $('#mBody').innerHTML=h;
+}
+function readMonths(){return $$('#mBody tr').map(function(tr){var o={};['label','days','base','allow','ot','retro','exD','exW'].forEach(function(k){var el=tr.querySelector('[data-m="'+k+'"]');o[k]=k==='label'?el.value:num(el.value);});return o;});}
+function setMonth(i,o){var tr=$$('#mBody tr')[i];Object.keys(o).forEach(function(k){var el=tr.querySelector('[data-m="'+k+'"]');el.value=el.classList.contains('m')?fmtMoney(o[k]):o[k];});}
+function fillMonths(){
+  var e=D(v('svcEnd'));if(e==null){toast('먼저 퇴직일(산정기준일)을 입력하세요.');return;}
+  if(v('svcEndMode')==='next')e-=1;
+  var st=addMonths(e+1,-3);
+  for(var i=0;i<3;i++){var a=addMonths(st,i),b=(i===2?e:addMonths(st,i+1)-1);setMonth(i,{label:K(a)+'~'+K(b),days:b-a+1});}
+  toast('3개월 기간과 달력 일수를 채웠습니다. 방학 중 비근무자는 급여지급일수로 고쳐 주세요.');recalc();
+}
+
+function syncOrdLink(){var link=$('#ordLink').checked,oy=$('#ordYear');oy.readOnly=link;if(link)oy.value=fmtMoney(num(v('bnBonus'))+num(v('bnHoliday')));}
+function ordCompute(){syncOrdLink();var m=num(v('ordMonth')),y=num(v('ordYear')),h=num(v('ordHours')),d=num(v('ordDay'));if(!(m>0&&h>0&&d>0))return false;setv('ordDaily',roundBy((m+y/12)/h*d,'r2').toFixed(2));return true;}
+
+/* ---- 계산 & 출력 ---- */
+var lastSvc=null,lastDB=null,lastDC=null;
+function who(){return{org:v('whoOrg').trim(),job:v('whoJob').trim(),name:v('whoName').trim()};}
+function whoTxt(){var w=who();return [w.org,w.job,w.name].filter(Boolean).join(' / ')||'(미입력)';}
+function recalcSvc(){
+  var r=calcService(v('svcStart'),v('svcEnd'),v('svcEndMode'),events);lastSvc=r;
+  var el=$('#svcOut');
+  if(!r.ok){el.innerHTML=esc(r.msg);return;}
+  var h='<div class="big">최종 계속근로기간: '+r.days.toLocaleString()+'일 <small style="font-weight:400;font-size:14px">(÷365 = '+(r.days/365).toFixed(4)+'년)</small></div>'+
+    '<div>기산일 '+K(r.effStart)+' ('+r.why+') ~ 종료일 '+K(r.effEnd)+' · 총 재직일수 '+r.total.toLocaleString()+'일 − 제외 '+r.excluded.toLocaleString()+'일</div>';
+  h+=r.days<365?'<div style="margin-top:8px"><span class="badge warn">⚠ 계속근로기간 1년 미만으로 퇴직금 지급 대상 제외 (DC 적립금은 사용자 귀속)</span></div>'
+               :'<div style="margin-top:8px"><span class="badge ok">✔ 계속근로기간 1년 이상 — 퇴직급여 지급 대상</span></div>';
+  if(r.notes.length)h+='<ul class="cl">'+r.notes.map(function(n){return'<li>'+esc(n)+'</li>';}).join('')+'</ul>';
+  el.innerHTML=h;
+}
+function svcRows(r){
+  var h='<tr><th>계속근로기간</th><td>기산일 '+K(r.effStart)+' ('+r.why+') ~ '+K(r.effEnd)+'<br>총 재직일수 '+r.total.toLocaleString()+'일 − 제외 '+r.excluded.toLocaleString()+'일 = <b>'+r.days.toLocaleString()+'일</b></td></tr>';
+  h+='<tr><th>변동·제외 내역</th><td>'+(r.notes.length?r.notes.map(esc).join('<br>'):'해당 없음')+'</td></tr>';
+  return h;
+}
+function recalcDB(){
+  $$('#mTable .exc').forEach(function(el){el.classList.toggle('hide',!$('#useEx').checked);});
+  syncOrdLink();
+  var rows=readMonths(),annual=num(v('bnBonus'))+num(v('bnHoliday'))+num(v('bnAnnual'));
+  var svc=lastSvc&&lastSvc.ok?lastSvc:null;
+  var p={rows:rows,useEx:$('#useEx').checked,type:v('dbType'),annual:annual,ord:num(v('ordDaily')),rdDaily:v('rdDaily'),rdFinal:v('rdFinal'),svcDays:svc?svc.days:0};
+  var r=calcDB(p);
+  $('#mFoot').textContent='합계: 일수 '+r.payDays+'일 · 임금 '+won(r.wage3)+'원';
+  var out=$('#dbOut');
+  if(p.useEx&&r.rawDays>0&&r.payDays<=0){lastDB=null;out.innerHTML='<p class="note">⚠ <b>직전 3개월 전체가 평균임금 산정 제외기간입니다.</b> 근로기준법 시행령 제2조에 따라 제외기간 이전 3개월의 임금을 입력해 주세요.</p>';return;}
+  if(!svc||r.payDays<=0){lastDB=null;out.innerHTML='<p class="desc">'+(!svc?'① 입사일·퇴직일을 입력하고 ':'')+'② 직전 3개월의 급여지급일수와 임금을 입력하면 결과가 나타납니다.</p>';return;}
+  var hasPaid=v('dbPaid').trim()!=='',paid=num(v('dbPaid')),need=r.amount-paid;
+  lastDB={p:p,r:r,svc:svc,hasPaid:hasPaid,paid:paid,need:need};
+  var typeTxt=p.type==='regular'?'상시근무자':'방학 중 비근무자';
+  var ratioTxt=p.type==='regular'?'3 ÷ 12':r.payDays+'일 ÷ 365';
+  var under=svc.days<365;
+  var h='';
+  if(under)h+='<p><span class="badge warn">⚠ 계속근로기간 1년 미만으로 퇴직금 지급 대상 제외 (DC 적립금은 사용자 귀속)</span></p>';
+  h+='<div class="cmp"><div class="'+(r.basis==='avg'?'win':'')+'">1일 평균임금<b>'+f2(r.avg)+'원</b></div><div class="'+(r.basis==='ord'?'win':'')+'">1일 통상임금<b>'+(r.ord?f2(r.ord)+'원':'미입력')+'</b></div></div>';
+  if(!r.ord)h+='<p class="note">1일 통상임금이 입력되지 않아 평균임금만으로 계산했습니다. 정확한 비교를 위해 통상임금을 입력하세요.</p>';
+  h+='<div class="final"><div>'+(under?'참고 산출액 (지급 대상 아님)':hasPaid?'퇴직금 추계액(A)':'최종 퇴직금')+'<br><small>'+f2(r.applied)+'원 × 30일 × ('+svc.days.toLocaleString()+'일 ÷ 365)</small></div><b>'+won(r.amount)+'원</b></div>';
+  if(hasPaid){h+='<div class="final" style="background:#8A5A36"><div>당해연도 퇴직적립금액(C = A − B)<br><small>추계액(A) '+won(r.amount)+'원 − 기 퇴직적립액(B) '+won(paid)+'원</small></div><b>'+won(need)+'원</b></div>';
+    if(need<0)h+='<p class="note">⚠ <b>과다 적립 / 추가 적립 불필요</b> — 기 퇴직적립액이 퇴직금 추계액보다 '+won(-need)+'원 많습니다. 당해연도에 추가로 적립할 금액이 없습니다.</p>';}
+  h+='<table class="sum">'+
+    '<tr><th>대상자</th><td>'+esc(whoTxt())+' · '+typeTxt+'</td></tr>'+svcRows(svc)+
+    '<tr><th>3개월 월정임금</th><td>'+rows.map(function(m){return esc(m.label||'-')+' : '+m.days+'일, '+won(m.base+m.allow+m.ot)+'원'+(m.retro?' + 소급 '+won(m.retro)+'원':'')+(p.useEx&&(m.exD||m.exW)?' (제외 '+m.exD+'일, '+won(m.exW)+'원)':'');}).join('<br>')+
+      '<br>→ 월정 '+won(r.monthly)+'원 + 소급분 '+won(r.retro)+'원'+(p.useEx?' − 제외기간 임금 '+won(r.exW)+'원':'')+' = <b>'+won(r.wage3)+'원</b></td></tr>'+
+    '<tr><th>비월정금액 가산</th><td>연간 '+won(annual)+'원 (상여금 '+won(num(v('bnBonus')))+' + 명절휴가비 '+won(num(v('bnHoliday')))+' + 연차미사용수당 '+won(num(v('bnAnnual')))+')<br>× ('+ratioTxt+') = <b>'+won(r.bonusAdd)+'원</b></td></tr>'+
+    '<tr><th>평균임금 산정기간 일수</th><td>'+r.rawDays+'일'+(p.useEx?' − 제외 '+r.exD+'일':'')+' = <b>'+r.payDays+'일</b></td></tr>'+
+    '<tr><th>1일 평균임금</th><td>('+won(r.wage3)+' + '+won(r.bonusAdd)+') ÷ '+r.payDays+'일 = <b>'+f2(r.avg)+'원</b></td></tr>'+
+    '<tr><th>1일 통상임금</th><td>'+(r.ord?'<b>'+f2(r.ord)+'원</b>':'미입력')+'</td></tr>'+
+    '<tr><th>적용 1일 임금</th><td><b>'+f2(r.applied)+'원</b> — '+(r.basis==='avg'?'평균임금 적용 (평균임금 ≥ 통상임금)':'통상임금 적용 (평균임금 < 통상임금, 근로기준법 제2조제2항)')+'</td></tr>'+
+    '<tr class="fin"><th>'+(under?'참고 산출액':hasPaid?'퇴직금 추계액(A)':'퇴직금')+'</th><td class="r">'+f2(r.applied)+' × 30 × '+svc.days.toLocaleString()+' ÷ 365 = '+won(r.amount)+'원</td></tr>'+
+    (hasPaid?'<tr><th>기 퇴직적립액(B)</th><td class="r">'+won(paid)+'원</td></tr><tr class="fin"><th>당해연도 퇴직적립금액(C = A − B)</th><td class="r">'+won(r.amount)+' − '+won(paid)+' = '+won(need)+'원'+(need<0?'<br><small style="color:#fff">과다 적립 / 추가 적립 불필요</small>':'')+'</td></tr>':'')+'</table>';
+  out.innerHTML=h;
+}
+var DCF={
+ '1':'<b>연간임금총액 ÷ 12</b>',
+ '2':'<b>(연간임금총액 ÷ 12) × (365 ÷ 급여지급일수) × (365 ÷ 365)</b>',
+ '3':'<b>(해당연도 임금총액 ÷ 12) × (365 ÷ 급여지급일수) × (해당연도 계속근로일수 ÷ 365)</b>',
+ '4':'<b>제외기간을 뺀 실제 근무기간 발생 임금총액 ÷ 12</b><br><small>휴직 등 제외기간에 지급된 금액은 넣지 말고, 실제 근무한 기간의 임금만 입력하세요.</small>'
+};
+function recalcDC(){
+  var t=v('dcType');
+  $('#dcFormula').innerHTML='적용 산식: '+DCF[t];
+  $('#dcDaysWrap').classList.toggle('hide',t==='1');
+  $('#dcPayWrap').classList.toggle('hide',!(t==='2'||t==='3'));
+  $$('.dc3').forEach(function(el){el.classList.toggle('hide',t!=='3');});
+  $$('.dc4').forEach(function(el){el.classList.toggle('hide',t!=='4');});
+  var parts=[['기본급',num(v('dcBase'))],['평균임금 간주 수당',num(v('dcAllow'))],['명절휴가비·정기상여금',num(v('dcBonus'))],['연장·야간·휴일근로수당',num(v('dcOt'))],['연차미사용수당',num(v('dcAnnual'))],['기타',num(v('dcEtc'))]];
+  var ded=[['맞춤형복지비',num(v('dcExWelfare'))],['가족수당',num(v('dcExFamily'))],['자녀학비보조수당',num(v('dcExTuition'))]];
+  var gross=parts.reduce(function(a,b){return a+b[1];},0),deduct=ded.reduce(function(a,b){return a+b[1];},0);
+  var p={type:t,gross:gross,deduct:deduct,payDays:num(v('dcPayDays')),svcDays:num(v('dcSvcDays')),round:v('dcRound')};
+  var r=calcDC(p),out=$('#dcOut');
+  if(gross<=0){lastDC=null;out.innerHTML='<p class="desc">임금총액을 입력하면 결과가 나타납니다.</p>';return;}
+  if(!r.ok){lastDC=null;out.innerHTML='<p class="note">'+r.msg+'</p>';return;}
+  var typeTxt=$('#dcType').selectedOptions[0].textContent;
+  var calcTxt=won(r.wage)+' ÷ 12';
+  if(t==='2')calcTxt='('+won(r.wage)+' ÷ 12) × (365 ÷ '+p.payDays+') × (365 ÷ 365)';
+  if(t==='3')calcTxt='('+won(r.wage)+' ÷ 12) × (365 ÷ '+p.payDays+') × ('+p.svcDays+' ÷ 365)';
+  lastDC={p:p,r:r,parts:parts,ded:ded,typeTxt:typeTxt,calcTxt:calcTxt,year:v('dcYear').trim(),exDays:num(v('dcExDays'))};
+  var svc=lastSvc&&lastSvc.ok?lastSvc:null,h='';
+  if(svc&&svc.days<365)h+='<p><span class="badge warn">⚠ 계속근로기간 1년 미만으로 퇴직금 지급 대상 제외 (DC 적립금은 사용자 귀속)</span></p>';
+  if(r.over)h+='<p class="note">⚠ <b>차감액('+won(deduct)+'원)이 임금 합계('+won(gross)+'원)보다 큽니다.</b> 임금총액을 0원으로 처리했습니다. 차감 칸에 넣은 금액을 다시 확인하세요.</p>';
+  if(t==='3'&&p.svcDays>0&&p.payDays>p.svcDays)h+='<p class="note">급여지급일수가 해당연도 계속근로일수보다 큽니다. 일수를 다시 확인하세요.</p>';
+  h+='<div class="final"><div>퇴직적립금(DC 부담금)'+(lastDC.year?' · '+esc(lastDC.year):'')+'<br><small>'+calcTxt+'</small></div><b>'+won(r.amount)+'원</b></div>';
+  h+='<table class="sum"><tr><th>대상자</th><td>'+esc(whoTxt())+'</td></tr>'+
+    '<tr><th>산정 유형</th><td>'+esc(typeTxt)+(lastDC.year?' · 산정 연도 '+esc(lastDC.year):'')+'</td></tr>'+
+    (svc?svcRows(svc):'')+
+    '<tr><th>임금 합계</th><td>'+parts.filter(function(x){return x[1];}).map(function(x){return x[0]+' '+won(x[1])+'원';}).join(' + ')+'<br>= '+won(gross)+'원</td></tr>'+
+    '<tr><th>제외 수당 차감</th><td>'+(deduct?ded.filter(function(x){return x[1];}).map(function(x){return x[0]+' '+won(x[1])+'원';}).join(' + ')+' = − '+won(deduct)+'원':'차감 없음')+'</td></tr>'+
+    '<tr><th>임금총액(산정 기준)</th><td><b>'+won(r.wage)+'원</b></td></tr>'+
+    (t==='2'||t==='3'?'<tr><th>급여지급일수</th><td>'+p.payDays+'일</td></tr>':'')+
+    (t==='3'?'<tr><th>해당연도 계속근로일수</th><td>'+p.svcDays+'일'+(v('dcFrom')&&v('dcTo')?' ('+K(D(v('dcFrom')))+'~'+K(D(v('dcTo')))+')':'')+'</td></tr>':'')+
+    (t==='4'&&lastDC.exDays?'<tr><th>계속근로 제외기간</th><td>'+lastDC.exDays+'일 (해당 기간 임금 미포함)</td></tr>':'')+
+    '<tr><th>적용 산식</th><td>'+DCF[t].split('<br>')[0]+'</td></tr>'+
+    '<tr class="fin"><th>퇴직적립금</th><td class="r">'+calcTxt+' = '+won(r.amount)+'원</td></tr></table>';
+  out.innerHTML=h;
+}
+function dcAuto(){
+  var a=D(v('dcFrom')),b=D(v('dcTo'));if(a==null||b==null||b<a){toast('산정기간 시작일과 종료일을 바르게 입력하세요.');return;}
+  var n=b-a+1,msg='달력 일수 '+n+'일을 넣었습니다.';
+  if(lastSvc&&lastSvc.ok){var m=daysWithin(lastSvc,a,b);if(m!==n)msg='휴직 등 제외일수를 반영해 '+m+'일을 넣었습니다. (달력 일수 '+n+'일)';n=m;}
+  setv('dcSvcDays',n);toast(msg);recalc();
+}
+
+/* ---- 기안문 텍스트 ---- */
+function svcText(r,no){
+  var t=no+'. 계속근로기간\n'+
+    '  가. 입사일: '+K(r.start)+'\n'+
+    '  나. 기산일: '+K(r.effStart)+' ('+r.why+')\n'+
+    '  다. 퇴직일(산정기준일): '+K(r.effEnd)+'\n'+
+    '  라. 총 재직일수 '+r.total.toLocaleString()+'일 - 제외일수 '+r.excluded.toLocaleString()+'일 = 최종 계속근로일수 '+r.days.toLocaleString()+'일\n'+
+    (no+1)+'. 제외기간 및 변동 내역\n';
+  t+=r.notes.length?r.notes.map(function(n){return'  - '+n;}).join('\n')+'\n':'  - 해당 없음\n';
+  return t;
+}
+function draftDB(){
+  var x=lastDB;if(!x)return'';var r=x.r,p=x.p,s=x.svc;
+  var t='□ 교육공무직원 퇴직금 산출 내역\n1. 대상자: '+whoTxt()+' ('+(p.type==='regular'?'상시근무자':'방학 중 비근무자')+')\n'+svcText(s,2)+
+   '4. 적용임금\n'+
+   '  가. 3개월 임금총액: '+won(r.total)+'원 (월정임금 '+won(r.wage3)+'원 + 비월정금액 가산 '+won(r.bonusAdd)+'원)\n'+
+   '  나. 평균임금 산정기간 일수: '+r.payDays+'일\n'+
+   '  다. 1일 평균임금: '+f2(r.avg)+'원\n'+
+   '  라. 1일 통상임금: '+(r.ord?f2(r.ord)+'원':'미입력')+'\n'+
+   '  마. 적용 1일 임금: '+f2(r.applied)+'원 ('+(r.basis==='avg'?'평균임금':'통상임금')+' 적용)\n'+
+   '5. 최종 산출액\n'+
+   '  가. 산식: 적용 1일 임금 × 30일 × (계속근로일수 ÷ 365)\n'+
+   '  나. 계산: '+f2(r.applied)+'원 × 30일 × ('+s.days.toLocaleString()+'일 ÷ 365)\n'+
+   '  다. 금액: 금'+won(r.amount)+'원\n';
+  if(s.days<365)t+='  ※ 계속근로기간 1년 미만으로 퇴직금 지급 대상 제외\n';
+  if(x.hasPaid){t+='6. DB형 연간 퇴직적립금\n  가. 퇴직금 추계액(A): 금'+won(r.amount)+'원\n  나. 기 퇴직적립액(B): 금'+won(x.paid)+'원\n  다. 당해연도 퇴직적립금액(C = A - B): 금'+won(x.need)+'원\n';if(x.need<0)t+='  ※ 과다 적립 / 추가 적립 불필요 (기적립액이 추계액보다 '+won(-x.need)+'원 많음)\n';}
+  return t;
+}
+function draftDC(){
+  var x=lastDC;if(!x)return'';var r=x.r,p=x.p,s=lastSvc&&lastSvc.ok?lastSvc:null,n=2;
+  var t='□ 교육공무직원 퇴직적립금(DC) 산출 내역\n1. 대상자: '+whoTxt()+'\n';
+  t+=n+'. 산정 유형: '+x.typeTxt+(x.year?' ('+x.year+')':'')+'\n';n++;
+  if(s){t+=svcText(s,n);n+=2;}
+  else if(p.type==='3'){t+=n+'. 계속근로기간: 해당연도 계속근로일수 '+p.svcDays+'일\n';n++;}
+  if(p.type==='4'&&x.exDays){t+=n+'. 제외기간: '+x.exDays+'일 (해당 기간 임금 미포함)\n';n++;}
+  t+=n+'. 적용임금\n'+
+   '  가. 임금 합계: '+won(p.gross)+'원\n'+
+   '  나. 제외 수당 차감(맞춤형복지비·가족수당·자녀학비보조수당): '+won(p.deduct)+'원\n'+
+   '  다. 임금총액(산정 기준): '+won(r.wage)+'원\n';
+  if(p.type==='2'||p.type==='3')t+='  라. 급여지급일수: '+p.payDays+'일\n';
+  n++;
+  t+=n+'. 최종 산출액\n'+
+   '  가. 계산: '+x.calcTxt+'\n'+
+   '  나. 금액: 금'+won(r.amount)+'원\n';
+  return t;
+}
+function copyText(t){
+  if(!t){toast('먼저 계산 결과가 나오도록 입력해 주세요.');return;}
+  function fb(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);toast(ok?'복사했습니다. 에듀파인 기안문에 붙여넣기(Ctrl+V) 하세요.':'복사에 실패했습니다. 브라우저 설정을 확인하세요.');}
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(function(){toast('복사했습니다. 에듀파인 기안문에 붙여넣기(Ctrl+V) 하세요.');},fb);else fb();
+}
+
+/* ---- 탭 3 ---- */
+var REASONS=[
+ {id:'house',label:'무주택자가 본인 명의로 주택을 구입',sev:1,dc:1,checks:['신청일 현재 본인이 무주택자이다','본인 명의로 주택을 구입한다(매매계약 체결 등)'],docs:'주민등록등본, 무주택 확인서류(지방세 세목별 과세증명서 등), 주택 매매계약서 사본'},
+ {id:'lease',label:'무주택자가 주거 목적으로 전세금·임차보증금을 부담',sev:1,dc:1,checks:['신청일 현재 본인이 무주택자이다','본인이 거주할 목적의 전세금 또는 임차보증금이다','현 사용자(교육감) 소속으로 근무하는 동안 이 사유로 정산받은 적이 없다(재직 중 1회 한정)'],docs:'전세·임대차계약서 사본, 주민등록등본, 무주택 확인서류'},
+ {id:'medical',label:'본인·배우자·부양가족의 6개월 이상 요양',sev:1,dc:1,med:1,checks:['본인, 배우자 또는 부양가족이 질병·부상으로 6개월 이상 요양이 필요하다','본인이 부담하는 의료비가 본인 연간 임금총액의 12.5%(1천분의 125)를 넘는다'],docs:'6개월 이상 요양이 필요하다는 진단서, 의료비 영수증, 가족관계증명서, 연간 임금총액 확인자료'},
+ {id:'bankrupt',label:'최근 5년 이내 파산선고',sev:1,dc:1,checks:['신청일부터 거꾸로 계산해 5년 이내에 파산선고를 받았다'],docs:'법원의 파산선고 결정문'},
+ {id:'rehab',label:'최근 5년 이내 개인회생절차개시 결정',sev:1,dc:1,checks:['신청일부터 거꾸로 계산해 5년 이내에 개인회생절차개시 결정을 받았다'],docs:'법원의 개인회생절차개시 결정문'},
+ {id:'peak',label:'임금피크제 실시로 임금이 줄어듦',sev:1,dc:0,checks:['정년 연장·보장을 조건으로 일정 나이·근속시점부터 임금을 줄이는 제도가 단체협약·취업규칙 등으로 시행된다'],docs:'임금피크제 시행 근거(단체협약·취업규칙), 임금 감액 확인자료'},
+ {id:'hours',label:'소정근로시간 변경(1일 1시간 또는 1주 5시간 이상)',sev:1,dc:0,checks:['사용자와 합의하여 소정근로시간을 1일 1시간 또는 1주 5시간 이상 변경했다','변경된 소정근로시간으로 3개월 이상 계속 근로하기로 했다'],docs:'근로계약서(변경 전·후), 근로시간 변경 합의서'},
+ {id:'h52',label:'근로시간 단축(주 52시간) 시행으로 퇴직금이 줄어듦',sev:1,dc:0,checks:['법률 제15513호 근로기준법 개정 시행에 따른 근로시간 단축으로 퇴직금이 감소한다'],docs:'근로시간 단축 전·후 임금 비교자료'},
+ {id:'disaster',label:'재난 피해(고용노동부 고시 사유)',sev:1,dc:1,checks:['태풍·홍수·지진 등 재난으로 고용노동부 고시가 정한 피해(주거시설 피해, 가족의 실종·사망, 15일 이상 입원 치료 등)를 입었다'],docs:'피해사실확인서 등 재난 피해 증빙'},
+ {id:'loan',label:'퇴직연금 담보대출 원리금 상환(고용노동부 고시 사유)',sev:0,dc:1,checks:['퇴직연금 수급권을 담보로 대출을 받았고, 고용노동부 고시가 정한 사유로 그 원리금을 갚아야 한다'],docs:'대출 관련 서류, 고시 사유 증빙'},
+ {id:'none',label:'위 사유가 아님(생활자금·대출상환·자녀 학자금·결혼자금 등)',sev:0,dc:0,checks:[],docs:''}
+];
+function renderMidChecks(){
+  var r=REASONS.filter(function(x){return x.id===v('midReason');})[0];
+  $('#midChecks').innerHTML=r.checks.map(function(c,i){return'<label class="chk f"><input type="checkbox" data-mc="'+i+'"><span>'+c+'</span></label>';}).join('');
+  $('#midMed').classList.toggle('hide',!r.med);
+}
+function recalcMid(){
+  var sys=v('midSys'),r=REASONS.filter(function(x){return x.id===v('midReason');})[0],out=$('#midOut'),h='';
+  var word=sys==='sev'?'퇴직금 중간정산':sys==='dc'?'DC형 중도인출':'DB형 중도인출';
+  if(sys==='db'){h='<span class="badge warn">✖ 불가</span> <b>DB형은 중도인출 제도가 없습니다.</b><br>법정 사유(주택구입, 전세금, 6개월 이상 요양, 파산, 개인회생, 재난 등)에 해당하면 적립금의 일정 한도(원칙 50%) 안에서 <b>담보제공(대출)</b>만 할 수 있습니다. DC형으로 전환한 뒤에는 법정 사유가 있을 때 중도인출이 가능합니다.';}
+  else if(r.id==='none'){h='<span class="badge warn">✖ 불가</span> <b>법정 사유가 아니면 '+word+'을(를) 할 수 없습니다.</b><br>법정 사유 없이 지급한 중간정산은 효력이 없어, 퇴직할 때 전체 기간의 퇴직금을 다시 지급해야 할 수 있습니다.';}
+  else if((sys==='sev'&&!r.sev)||(sys==='dc'&&!r.dc)){h='<span class="badge warn">✖ 불가</span> <b>이 사유는 '+word+' 사유가 아닙니다.</b><br>'+(sys==='dc'?'임금피크제·근로시간 변경은 퇴직금제도의 중간정산 사유일 뿐, DC형 중도인출 사유에는 없습니다.':'이 사유는 DC형 중도인출에만 해당합니다.');}
+  else{
+    var cs=$$('#midChecks input'),all=cs.every(function(c){return c.checked;}),medNote='';
+    if(r.med){var w=num(v('medWage')),c=num(v('medCost'));if(w>0&&c>0){var lim=w*0.125;medNote='<br>· 의료비 기준: 연간 임금총액 '+won(w)+'원 × 12.5% = '+won(lim)+'원 → 본인 부담 의료비 '+won(c)+'원은 '+(c>lim?'<b>기준 초과(충족)</b>':'<b>기준 이하(미충족)</b>');if(c<=lim)all=false;}}
+    h=all?'<span class="badge ok">✔ 가능</span> <b>'+word+' 법정 사유에 해당합니다.</b>':'<span class="badge amber">확인 필요</span> <b>위 확인 항목을 모두 충족해야 '+word+'이(가) 가능합니다.</b>';
+    h+=medNote+'<ul class="cl"><li><b>구비서류(예시):</b> '+r.docs+'</li>'+
+      (sys==='sev'?'<li>근로자가 신청서를 내고 사용자가 승낙해야 합니다(사용자의 의무는 아님). 정산 후 계속근로기간은 정산일 다음 날부터 새로 셉니다.</li><li>증빙서류는 해당 근로자 퇴직 후 5년까지 보관합니다.</li><li>정산 후 위쪽 [계속근로기간 산정]에 \'중간정산 실시\'로 입력해 두면 이후 퇴직금 계산에 반영됩니다.</li>'
+                  :'<li>가입자가 퇴직연금사업자(금융기관)에 직접 신청하며, 기관은 사유 확인 서류에 협조합니다.</li><li>중도인출 금액만큼 퇴직 시 받을 적립금이 줄어듭니다.</li>')+'</ul>';
+  }
+  out.innerHTML=h;
+}
+var MOVE={
+ transfer:'<span class="badge ok">계속근로 유지</span> <b>사용자(교육감)가 같으므로 퇴직 처리나 퇴직금 정산을 하지 않습니다.</b><ul class="cl"><li>계속근로기간은 최초임용일부터 그대로 이어집니다.</li><li>DC형: 전출기관은 전출 전날까지의 부담금을, 전입기관은 전입일 이후 부담금을 납입합니다(연도 중 이동 시 기관별 임금총액으로 나누어 산정).</li><li>퇴직연금사업자에 가입자의 소속(사업장) 변경을 알립니다.</li><li>인사기록카드·임금대장·휴직 및 중간정산 이력을 전입기관에 넘깁니다.</li></ul>',
+ db2dc:'<span class="badge ok">일반적으로 가능</span> <b>퇴직연금규약에 따라 본인 신청으로 전환할 수 있습니다.</b><ul class="cl"><li>과거 근무기간까지 소급해 전환하면, 전환일 기준으로 계산한 퇴직금 상당액(평균임금 기준)을 DC 계정으로 옮깁니다. → [탭 ①]에서 전환일을 산정기준일로 넣어 계산할 수 있습니다.</li><li>전환 뒤에는 이후 임금 인상분이 과거 기간에 반영되지 않습니다. 임금이 계속 오르는 경우 불리할 수 있음을 안내하세요.</li><li>전환 이후에는 매년 임금총액의 1/12 이상을 부담금으로 납입합니다. → [탭 ②]</li></ul>',
+ dc2db:'<span class="badge warn">✖ 이동 불가</span> <b>전라남도교육청 기준에 따라 확정기여형(DC)·IRP에서 확정급여형(DB)으로의 제도 이동은 불가합니다.</b><ul class="cl"><li>DC형·IRP 가입자는 DB형으로 되돌아갈 수 없습니다. 전환 신청은 접수하지 않습니다.</li><li>따라서 DB형 → DC형 전환은 되돌릴 수 없는 결정입니다. 전환을 원하는 직원에게 이 점을 미리 안내하세요.</li></ul>',
+ sev2p:'<span class="badge ok">가능</span> <b>퇴직연금규약에 따라 DB형 또는 DC형에 가입할 수 있습니다.</b><ul class="cl"><li>가입 전 과거 근무기간을 연금 가입기간에 넣을지(소급 여부)는 규약으로 정합니다.</li><li>과거 기간을 DC형으로 소급하면 그 기간의 퇴직금 상당액을 부담금으로 납입합니다.</li><li>소급하지 않은 과거 기간은 퇴직금제도로 남아, 퇴직할 때 퇴직금으로 따로 계산합니다.</li></ul>',
+ other:'<span class="badge warn">퇴직 처리</span> <b>사용자가 바뀌므로 현 소속에서 퇴직 처리하고 퇴직급여를 정산합니다.</b><ul class="cl"><li>계속근로기간 1년 이상이면 퇴직급여를 퇴직일부터 14일 이내에 지급합니다(원칙적으로 개인형퇴직연금 IRP 계좌로 이전).</li><li>새 기관에서는 입사일부터 계속근로기간을 새로 셉니다(경력 인정은 별도 기준).</li><li>→ 퇴직금은 [탭 ①], 퇴직 연도의 DC 부담금은 [탭 ②]의 \'중도 퇴사자\'로 계산하세요.</li></ul>'
+};
+function recalcMove(){$('#moveOut').innerHTML=MOVE[v('moveType')];}
+
+function recalc(){recalcSvc();recalcDB();recalcDC();recalcMid();recalcMove();}
+
+/* ---- 탭 전환 ---- */
+var curTab='1';
+function showTab(n){curTab=String(n);
+  $$('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===curTab);});
+  ['1','2','3'].forEach(function(k){$('#tab'+k).classList.toggle('hide',k!==curTab);});
+  $('#cardSvc').classList.toggle('hide',curTab==='3');$('#cardWho').classList.toggle('hide',curTab==='3');
+}
+
+/* ---- 초기화 ---- */
+function resetCard(id){
+  var c=$('#'+id);
+  $$('#'+id+' input').forEach(function(el){if(el.type==='checkbox')el.checked=false;else el.value='';});
+  $$('#'+id+' select').forEach(function(el){el.selectedIndex=0;});
+  if(id==='cardSvc'){events=[];renderEvents();}
+  if(id==='cardWage'){setv('ordHours','209');setv('ordDay','8');}
+  if(id==='cardMid')renderMidChecks();
+  recalc();toast('초기화했습니다.');
+}
+
+/* ---- 예시 ---- */
+function loadEx(n){
+  ['cardWho','cardSvc','cardWage','cardDC'].forEach(function(id){$$('#'+id+' input').forEach(function(el){if(el.type==='checkbox')el.checked=false;else el.value='';});$$('#'+id+' select').forEach(function(el){el.selectedIndex=0;});});
+  events=[];setv('ordHours','209');setv('ordDay','8');
+  if(n==='1'){
+    setv('whoOrg','○○초등학교');setv('whoJob','조리사');setv('whoName','홍길동');
+    setv('svcStart','2014-03-01');setv('svcEnd','2026-08-31');
+    setMonth(0,{label:'2026. 6. 1.~2026. 6. 30.',days:30,base:2160000,allow:250000,ot:150000,retro:0});
+    setMonth(1,{label:'2026. 7. 1.~2026. 7. 31.',days:31,base:2160000,allow:250000,ot:150000,retro:0});
+    setMonth(2,{label:'2026. 8. 1.~2026. 8. 31.',days:31,base:2160000,allow:250000,ot:150000,retro:0});
+    setv('bnBonus',1500000);setv('bnHoliday',1850000);setv('bnAnnual',600000);setv('ordMonth',2410000);$('#ordLink').checked=true;ordCompute();
+    showTab(1);
+  }else if(n==='2'){
+    setv('whoOrg','○○중학교');setv('whoJob','특수교육실무사');setv('whoName','김전남');
+    setv('svcStart','2019-03-01');setv('svcEnd','2026-12-31');
+    $('#dcType').value='2';setv('dcYear','2026년');
+    setv('dcBase',18500000);setv('dcAllow',2880000);setv('dcBonus',3350000);setv('dcOt',300000);
+    setv('dcExFamily',480000);setv('dcPayDays',295);
+    showTab(2);
+  }else{
+    setv('whoOrg','○○고등학교');setv('whoJob','교무행정사');setv('whoName','이복합');
+    setv('svcStart','2010-03-01');setv('svcEnd','2026-12-31');
+    events=[{type:'mid',from:'2014-12-31'},{type:'child',from:'2018-03-01',to:'2019-08-31',cap:365},{type:'excl',from:'2021-03-01',to:'2021-05-31'},{type:'rehire',from:'2023-03-01',mode:'cont'}];
+    setMonth(0,{label:'2026. 10. 1.~2026. 10. 31.',days:31,base:2230000,allow:310000,ot:0,retro:60000});
+    setMonth(1,{label:'2026. 11. 1.~2026. 11. 30.',days:30,base:2230000,allow:310000,ot:90000,retro:60000});
+    setMonth(2,{label:'2026. 12. 1.~2026. 12. 31.',days:31,base:2230000,allow:310000,ot:0,retro:60000});
+    setv('bnBonus',1500000);setv('bnHoliday',1850000);setv('bnAnnual',450000);setv('ordMonth',2540000);$('#ordLink').checked=true;ordCompute();
+    showTab(1);
+  }
+  renderEvents();recalc();toast('예시 '+n+'번 데이터를 불러왔습니다. (가상 수치)');
+}
+
+/* ---- 이벤트 연결 ---- */
+document.addEventListener('input',function(e){
+  var el=e.target;
+  if(el.classList.contains('m'))el.value=fmtMoney(el.value);
+  if(el.classList.contains('md'))el.value=fmtDec(el.value);
+  if(el.classList.contains('n'))el.value=el.value.replace(/[^\d]/g,'');
+  if(el.dataset.i!=null){var ev=events[+el.dataset.i];ev[el.dataset.k]=el.value;}
+  recalc();
+});
+document.addEventListener('change',function(e){
+  var el=e.target;
+  if(el.dataset.i!=null&&el.dataset.k==='type'){var old=events[+el.dataset.i];var ne=newEvent(el.value);ne.from=old.from;ne.to=old.to;events[+el.dataset.i]=ne;renderEvents();}
+  if(el.id==='midReason')renderMidChecks();
+  recalc();
+});
+document.addEventListener('click',function(e){
+  var el=e.target.closest('button');if(!el)return;
+  if(el.dataset.tip){e.preventDefault();var t=TIPS[el.dataset.tip];$('#modalT').textContent='근거: '+t[0];$('#modalB').textContent=t[1];$('#modal').classList.remove('hide');return;}
+  if(el.id==='modalX'){$('#modal').classList.add('hide');return;}
+  if(el.dataset.tab){showTab(el.dataset.tab);return;}
+  if(el.dataset.ex){loadEx(el.dataset.ex);return;}
+  if(el.dataset.reset){resetCard(el.dataset.reset);return;}
+  if(el.dataset.del!=null){events.splice(+el.dataset.del,1);renderEvents();recalc();return;}
+  if(el.id==='evAdd'){events.push(newEvent('child'));renderEvents();recalc();return;}
+  if(el.id==='fillMonths'){fillMonths();return;}
+  if(el.id==='ordCalc'){if(ordCompute()){recalc();toast('1일 통상임금을 계산해 넣었습니다.');}else toast('월정 통상임금과 시간을 입력하세요.');return;}
+  if(el.id==='dcAuto'){dcAuto();return;}
+  if(el.dataset.copy){copyText(el.dataset.copy==='db'?draftDB():draftDC());return;}
+  if(el.hasAttribute('data-print')){window.print();return;}
+});
+$('#modal').addEventListener('click',function(e){if(e.target.id==='modal')$('#modal').classList.add('hide');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')$('#modal').classList.add('hide');});
+
+$('#midReason').innerHTML=REASONS.map(function(r){return'<option value="'+r.id+'">'+r.label+'</option>';}).join('');
+renderMonths();renderEvents();renderMidChecks();recalc();
+</script>
+</body>
+</html>
